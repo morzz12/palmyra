@@ -1,11 +1,12 @@
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { categories, products } from "@/lib/data";
-import ProductCard from "@/components/ProductCard";
+import { getCategories } from "@/lib/data";
+import CategoryCollage from "@/components/CategoryCollage";
+import OffersCarousel from "@/components/OffersCarousel";
 
-export default function HomePage() {
-  const featured = products.filter((p) => p.inStock).slice(0, 4);
+export default async function HomePage() {
+  const categories = await getCategories();
 
   return (
     <>
@@ -39,50 +40,22 @@ export default function HomePage() {
                 </Link>
               </div>
             </div>
-            {/* Hero image placeholder */}
             <div className="flex-1 flex justify-center">
-              <div className="w-72 h-72 md:w-96 md:h-96 rounded-2xl bg-[#284734]/10 flex items-center justify-center border-2 border-dashed border-[#284734]/30">
-                <span className="text-[#83705C] text-sm">Hero image coming soon</span>
-              </div>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/hero.jpg"
+                alt="Palmyra Food"
+                className="w-72 h-72 md:w-96 md:h-96 rounded-2xl object-cover shadow-lg"
+              />
             </div>
           </div>
         </section>
 
-        {/* Categories */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-          <h2 className="text-2xl font-bold text-[#141413] mb-8">Shop by Category</h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-            {categories.map((cat) => (
-              <Link
-                key={cat.id}
-                href={`/catalogue?category=${cat.slug}`}
-                className="group flex flex-col items-center bg-[#E8E6DD] rounded-2xl p-5 hover:bg-[#DFECE1] transition-colors text-center"
-              >
-                <div className="w-14 h-14 rounded-full bg-[#284734]/15 flex items-center justify-center mb-3 group-hover:bg-[#284734]/25 transition-colors">
-                  <span className="text-2xl">🌿</span>
-                </div>
-                <span className="text-sm font-semibold text-[#141413]">{cat.name}</span>
-              </Link>
-            ))}
-          </div>
-        </section>
+        {/* Category Collage */}
+        <CategoryCollage categories={categories} />
 
-        {/* Featured Products */}
-        <section className="bg-[#FEFDE8] py-16 px-4">
-          <div className="max-w-7xl mx-auto">
-            <div className="flex items-center justify-between mb-8">
-              <h2 className="text-2xl font-bold text-[#141413]">Featured Products</h2>
-              <Link href="/catalogue" className="text-[#284734] font-semibold text-sm hover:underline">
-                View all →
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {featured.map((p) => (
-                <ProductCard key={p.id} product={p} />
-              ))}
-            </div>
-          </div>
-        </section>
+        {/* Offers Carousel */}
+        <OffersCarousel />
 
         {/* B2B Banner */}
         <section className="bg-[#1F3528] py-16 px-4 text-center text-white">

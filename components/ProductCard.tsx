@@ -9,10 +9,14 @@ export default function ProductCard({ product }: { product: Product }) {
 
   return (
     <div className="bg-white rounded-2xl overflow-hidden border border-[#E7E7E7] hover:shadow-md transition-shadow flex flex-col">
-      {/* Image placeholder */}
       <Link href={`/products/${product.slug}`}>
-        <div className="h-44 bg-[#E8E6DD] flex items-center justify-center">
-          <span className="text-[#83705C] text-sm">Photo coming soon</span>
+        <div className="aspect-square bg-white flex items-center justify-center overflow-hidden">
+          {product.image?.startsWith("http") ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={product.image} alt={product.name} className="w-full h-full object-contain p-2" />
+          ) : (
+            <span className="text-[#83705C] text-sm">Photo coming soon</span>
+          )}
         </div>
       </Link>
 

@@ -1,12 +1,13 @@
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { products, categories } from "@/lib/data";
-import ProductCard from "@/components/ProductCard";
+import { getProducts, getCategories } from "@/lib/data";
+import InfiniteProductGrid from "@/components/InfiniteProductGrid";
 
-type Props = { searchParams: Promise<{ category?: string }> };
+type Props = { searchParams: Promise<{ category?: string; search?: string }> };
 
 export default async function CataloguePage({ searchParams }: Props) {
-  const { category } = await searchParams;
+  const { category, search } = await searchParams;
+  const [products, categories] = await Promise.all([getProducts(search), getCategories()]);
   const filtered = category
     ? products.filter((p) => p.category === category)
     : products;
@@ -16,9 +17,9 @@ export default async function CataloguePage({ searchParams }: Props) {
       <Navbar />
       <main className="flex-1 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <h1 className="text-3xl font-bold text-[#141413] mb-2">
-          {category ? categories.find((c) => c.slug === category)?.name ?? "Products" : "All Products"}
+          {search ? `Results for "${search}"` : category ? (categories.find((c) => c.slug === category)?.name ?? "Products") : "All Products"}
         </h1>
-        <p className="text-[#888888] mb-8">{filtered.length} products</p>
+        <p className="text-[#888888] mb-8">{filtered.length} product{filtered.length !== 1 ? "s" : ""}</p>
 
         <div className="flex flex-col lg:flex-row gap-8">
           {/* Sidebar filters */}
@@ -55,13 +56,9 @@ export default async function CataloguePage({ searchParams }: Props) {
           {/* Products grid */}
           <div className="flex-1">
             {filtered.length === 0 ? (
-              <p className="text-[#888888]">No products found in this category.</p>
+              <p className="text-[#888888]">{search ? `No products found for "${search}".` : "No products found in this category."}</p>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                {filtered.map((p) => (
-                  <ProductCard key={p.id} product={p} />
-                ))}
-              </div>
+              <InfiniteProductGrid products={filtered} />
             )}
           </div>
         </div>

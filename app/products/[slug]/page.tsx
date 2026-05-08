@@ -1,17 +1,14 @@
 import { notFound } from "next/navigation";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { products } from "@/lib/data";
+import { getProducts } from "@/lib/data";
 import AddToCartButton from "@/components/AddToCartButton";
 
 type Props = { params: Promise<{ slug: string }> };
 
-export async function generateStaticParams() {
-  return products.map((p) => ({ slug: p.slug }));
-}
-
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
+  const products = await getProducts();
   const product = products.find((p) => p.slug === slug);
   if (!product) notFound();
 
@@ -22,8 +19,17 @@ export default async function ProductPage({ params }: Props) {
         <div className="flex flex-col md:flex-row gap-12">
           {/* Image */}
           <div className="flex-1">
-            <div className="rounded-2xl bg-[#E8E6DD] h-80 md:h-[420px] flex items-center justify-center">
-              <span className="text-[#83705C] text-sm">Product photo coming soon</span>
+            <div className="rounded-2xl bg-white aspect-square flex items-center justify-center overflow-hidden border border-[#E7E7E7]">
+              {product.image?.startsWith("http") ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="w-full h-full object-contain p-4"
+                />
+              ) : (
+                <span className="text-[#83705C] text-sm">Product photo coming soon</span>
+              )}
             </div>
           </div>
 

@@ -33,8 +33,13 @@ export default function CartPage() {
                   key={product.id}
                   className="flex items-center gap-4 bg-white border border-[#E7E7E7] rounded-2xl p-4"
                 >
-                  <div className="w-20 h-20 rounded-xl bg-[#E8E6DD] shrink-0 flex items-center justify-center">
-                    <span className="text-xs text-[#83705C]">Photo</span>
+                  <div className="w-20 h-20 rounded-xl bg-white border border-[#E7E7E7] shrink-0 overflow-hidden flex items-center justify-center">
+                    {product.image?.startsWith("http") ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={product.image} alt={product.name} className="w-full h-full object-contain p-1" />
+                    ) : (
+                      <span className="text-xs text-[#83705C]">No image</span>
+                    )}
                   </div>
                   <div className="flex-1 min-w-0">
                     <p className="font-semibold text-[#141413] truncate">{product.name}</p>

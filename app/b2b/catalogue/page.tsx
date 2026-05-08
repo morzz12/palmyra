@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { products, categories } from "@/lib/data";
+import { getProducts, getCategories } from "@/lib/data";
 
 type Props = { searchParams: Promise<{ category?: string }> };
 
 export default async function B2BCataloguePage({ searchParams }: Props) {
   const { category } = await searchParams;
+  const [products, categories] = await Promise.all([getProducts(), getCategories()]);
   const filtered = category
     ? products.filter((p) => p.category === category)
     : products;

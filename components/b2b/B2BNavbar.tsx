@@ -7,15 +7,11 @@ export default function B2BNavbar() {
         <div className="flex items-center justify-between h-16">
           {/* Logo + B2B badge */}
           <Link href="/b2b" className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-[#DFECE1] flex items-center justify-center">
-              <span className="text-[#1F3528] font-bold text-sm">P</span>
-            </div>
-            <div>
-              <span className="text-lg font-bold tracking-wide">Palmyra</span>
-              <span className="ml-2 bg-[#284734] text-[#DFECE1] text-xs font-semibold px-2 py-0.5 rounded-full">
-                Wholesale
-              </span>
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.png" alt="Palmyra Food" className="h-9 w-auto brightness-0 invert" />
+            <span className="bg-[#284734] text-[#DFECE1] text-xs font-semibold px-2 py-0.5 rounded-full">
+              Wholesale
+            </span>
           </Link>
 
           {/* Nav */}
@@ -35,9 +31,9 @@ export default function B2BNavbar() {
             </Link>
             <Link
               href="/"
-              className="text-xs border border-[#888888] text-[#888888] px-3 py-1.5 rounded-full hover:border-white hover:text-white transition-colors"
+              className="bg-[#DFECE1] text-[#141413] text-sm font-semibold px-4 py-2 rounded-full hover:bg-white transition-colors whitespace-nowrap"
             >
-              ← Back to Shop
+              ← Back to Store
             </Link>
           </div>
         </div>

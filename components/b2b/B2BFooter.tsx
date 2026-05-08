@@ -6,7 +6,8 @@ export default function B2BFooter() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="flex flex-col md:flex-row justify-between gap-8">
           <div>
-            <p className="text-white font-bold text-lg mb-1">Palmyra Wholesale</p>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/logo.png" alt="Palmyra Food" className="h-8 w-auto brightness-0 invert mb-2" />
             <p className="text-sm text-[#888888]">Dedicated wholesale division for business customers.</p>
           </div>
           <div className="flex gap-10 text-sm">
